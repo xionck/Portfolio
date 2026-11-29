@@ -197,6 +197,14 @@ strong { font-weight: 800; color: #000; }
 .bar .status { text-align: center; font-weight: 800; }
 .bar.desc { text-align: justify; color: var(--text); }
 .bar.desc p + p { margin-top: 0; }
+.project .pitch {
+  margin: -10px 0 22px;
+  text-align: center;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text);
+}
+.bar.facts { font-size: 13px; border-left-width: 4px; color: var(--text); }
 .bar.key { color: var(--text); }
 .bar.key .key-title { font-weight: 800; color: var(--purple); margin-bottom: 4px; }
 .bar.key ul { margin: 0; padding-left: 18px; }
