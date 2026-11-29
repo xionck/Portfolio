@@ -296,7 +296,7 @@ strong { font-weight: 800; color: #000; }
 .site-footer .wrap {
   display: flex;
   justify-content: center;
-  gap: 160px;
+  gap: 110px;
   text-align: center;
 }
 .site-footer p { margin: 0 0 12px; }
