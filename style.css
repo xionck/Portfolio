@@ -131,6 +131,20 @@ strong { font-weight: 800; color: #000; }
   margin-top: 60px;
 }
 
+/* ---------- Barre de compétences ---------- */
+.skills {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 26px 16px 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--purple);
+}
+.skills p { margin: 0; }
+.skills p + p { margin-top: 4px; }
+.skills-label { font-weight: 800; }
+@media (min-width: 901px) { .skills { padding-bottom: 0; } }
+
 /* ---------- Projets ---------- */
 .project {
   background: linear-gradient(#e6e6e6 0, #fff 70px, #fff 100%);
@@ -295,6 +309,9 @@ strong { font-weight: 800; color: #000; }
   .site-header .wrap { display: flex; justify-content: center; }
   .project .wrap { grid-template-columns: 1fr; }
   .project-info { padding: 0; }
+  main > .project:first-child,
+  .section-title + .project { border-top: 3px solid var(--purple); }
+  main > .project:last-child { border-bottom: 3px solid var(--purple); }
   .split { grid-template-columns: 1fr; }
   .split img { margin: 0 auto; }
   .split .card { margin: 18px 16px; }
