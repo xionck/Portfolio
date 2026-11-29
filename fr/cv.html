@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV | Samuel Flament – Portfolio</title>
+  <link rel="alternate" hreflang="en" href="https://samuelflament.fr/cv.html">
+  <link rel="alternate" hreflang="fr" href="https://samuelflament.fr/fr/cv.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="sky">
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav">
+        <a href="index.html">ACCUEIL</a>
+        <a href="projects.html">PROJETS</a>
+        <a href="cv.html" class="active">CV</a>
+      </nav>
+      <div class="lang"><a href="../cv.html" hreflang="en" lang="en">EN</a><a href="cv.html" class="active">FR</a></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="cv-title"><h2>CV</h2></div>
+    <div class="lang-switch" role="group" aria-label="Langue du CV">
+      <button type="button" data-lang="fr" aria-pressed="true">FRANÇAIS</button>
+      <button type="button" data-lang="en" aria-pressed="false">ENGLISH</button>
+    </div>
+    <a id="cv-link" href="../assets/docs/Flament_Samuel_CV_FR.pdf" target="_blank" rel="noopener">
+      <img id="cv-img" class="cv-img" src="../assets/img/cv-samuel-flament-fr.png" alt="Samuel Flament – CV Producer Junior (français)">
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><p>Téléphone</p><a href="tel:+33652403307">+33 (0)6 52 40 33 07</a></div>
+      <div><p>E-mail</p><a href="mailto:contact@samuelflament.fr">contact@samuelflament.fr</a></div>
+      <div><p>LinkedIn</p><a href="https://www.linkedin.com/in/samuel-flament-9723a1253/" target="_blank" rel="noopener">Samuel Flament</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const cv = {
+      fr: { pdf: "../assets/docs/Flament_Samuel_CV_FR.pdf", img: "../assets/img/cv-samuel-flament-fr.png", alt: "Samuel Flament – CV Producer Junior (français)" },
+      en: { pdf: "../assets/docs/Flament_Samuel_Resume.pdf", img: "../assets/img/cv-samuel-flament.png", alt: "Samuel Flament – Junior Producer resume (English)" }
+    };
+    const buttons = document.querySelectorAll(".lang-switch button");
+    function setLang(lang) {
+      document.getElementById("cv-link").href = cv[lang].pdf;
+      const img = document.getElementById("cv-img");
+      img.src = cv[lang].img;
+      img.alt = cv[lang].alt;
+      buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    }
+    buttons.forEach(b => b.addEventListener("click", () => {
+      setLang(b.dataset.lang);
+      history.replaceState(null, "", b.dataset.lang === "en" ? "#en" : location.pathname);
+    }));
+    if (location.hash === "#en") setLang("en");
+  </script>
+</body>
+</html>
