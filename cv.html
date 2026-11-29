@@ -22,10 +22,34 @@
 
   <main class="wrap">
     <div class="cv-title"><h2>CV</h2></div>
-    <a href="assets/docs/Flament_Samuel_Resume.pdf" target="_blank" rel="noopener">
-      <img class="cv-img" src="assets/img/cv-samuel-flament.png" alt="Samuel Flament – Junior Producer resume">
+    <div class="lang-switch" role="group" aria-label="Resume language">
+      <button type="button" data-lang="en" aria-pressed="true">ENGLISH</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FRANÇAIS</button>
+    </div>
+    <a id="cv-link" href="assets/docs/Flament_Samuel_Resume.pdf" target="_blank" rel="noopener">
+      <img id="cv-img" class="cv-img" src="assets/img/cv-samuel-flament.png" alt="Samuel Flament – Junior Producer resume (English)">
     </a>
   </main>
+
+  <script>
+    const cv = {
+      en: { pdf: "assets/docs/Flament_Samuel_Resume.pdf", img: "assets/img/cv-samuel-flament.png", alt: "Samuel Flament – Junior Producer resume (English)" },
+      fr: { pdf: "assets/docs/Flament_Samuel_CV_FR.pdf", img: "assets/img/cv-samuel-flament-fr.png", alt: "Samuel Flament – CV Producer Junior (français)" }
+    };
+    const buttons = document.querySelectorAll(".lang-switch button");
+    function setLang(lang) {
+      document.getElementById("cv-link").href = cv[lang].pdf;
+      const img = document.getElementById("cv-img");
+      img.src = cv[lang].img;
+      img.alt = cv[lang].alt;
+      buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    }
+    buttons.forEach(b => b.addEventListener("click", () => {
+      setLang(b.dataset.lang);
+      history.replaceState(null, "", b.dataset.lang === "fr" ? "#fr" : location.pathname);
+    }));
+    if (location.hash === "#fr") setLang("fr");
+  </script>
 
   <footer class="site-footer">
     <div class="wrap">
